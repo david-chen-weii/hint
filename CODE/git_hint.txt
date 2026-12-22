@@ -21,6 +21,9 @@ git
 	上傳
 		add . (add changes)
 		add file-name file-name(add changes by file)
+		rm -r --cached . 解除所有 add 追蹤的檔案。 // -r 資料夾循環
+		rm --cached filename 解除追蹤  filename, 但已經commit 的歷史不會消失
+
 		commit -m "comment"
 		push site-nickname branch
 		merge site-branch (merge remote into local)
@@ -53,12 +56,28 @@ git
 		git stash clear #清除所有暫存（慎用！）：
 		git stash -u #連同「新檔案」一起暫存 , 預設的 git stash 只會暫存已經被 git 追蹤的檔案。
 	修改(會動到 歷史SHA ID, 不要在多人協作的專案中 改到已經push的歷史)
+
 		rebase [cmd] HEAD~n
 			cmd :
 				-i 互動模式
 		修改 往前 n 版本的commit
-		rebase main 通常是為了分支 再提交時 避免main已經有新版本 導致合併困難(歷史交叉) (直接把東西接在新歷史後)
-		
+-----------------------------------------------------------------------------------------------
+	進階用法:
+		假設有 3個分支 main(主要), forMeFunction(自用, 不合併到 main), newFunction(最後合併到 main)
+		在forMeFunction 建立 newFunction 分支
+		git switch newFunction
+		git rebase --onto main forMeFunction , 檢查 main , forMe, newFunc 差別 , 把 new Func
+		(把 newFunction 在 forMeFunction 之後新增的 Commit，搬到 main 後面。)
+------------------------------------------------------------------------------------------------
+		rebase main(merge barnch) 通常是為了分支 再提交時 避免main已經有新版本 導致合併困難(歷史交叉) (直接把東西接在新歷史後)
+		概念 把目前的 branch 歷史 放在 main(merge barnch) 後面
+		(動作 :
+			移動到 分支 或是 stash 資料
+			git rebase (資料加入的分支)
+			(if conflict 解決衝突)
+			git add .
+			git rebase --continue
+		)
 		reset [cmd] [HEAD~n/[origin/main/ORIG_HEAD]]
 			cmd :
 				--soft 保留修改狀態 只退回commit紀錄 不需要重新add 

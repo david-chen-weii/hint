@@ -169,3 +169,4 @@ LVQ 設定
         </multicast>
     </address>
 </addresses>
+producer(發送者)端 必須設定 symbol key 
